@@ -31,6 +31,20 @@
     -fx-text-alignment: center;
 }
 
+
+/* Smaller password masking dots */
+.pill-field.password-field {
+    -fx-font-size: 10px;
+}
+
+/* Normal-sized password placeholder */
+.password-prompt {
+    -fx-font-size: 14px;
+    -fx-text-fill: #bcbcbc;
+    -fx-padding: 0 16 0 16;
+}
+
+
 /* Pill-shaped fields with the pink border */
 .pill-field, .pill-combo {
     -fx-background-color: #F5F5F5;

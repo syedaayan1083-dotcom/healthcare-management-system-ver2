@@ -6,7 +6,8 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.control.PasswordField;
+//import javafx.scene.control.PasswordField;
+import controls.PasswordInput;
 import javafx.scene.control.TextField;
 import models.Role;
 import services.AuthService;
@@ -23,7 +24,9 @@ public class LoginController implements Initializable {
     @FXML
     private TextField usernameField;
     @FXML
-    private PasswordField passwordField;
+    private PasswordInput passwordField;
+    //@FXML
+    //private PasswordField passwordField;
     @FXML
     private Label errorLabel;
     @FXML

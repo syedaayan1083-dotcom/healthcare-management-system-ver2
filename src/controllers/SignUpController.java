@@ -8,7 +8,8 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
-import javafx.scene.control.PasswordField;
+//import javafx.scene.control.PasswordField;
+import controls.PasswordInput;
 import javafx.scene.control.TextField;
 import models.Role;
 import services.AuthService;
@@ -35,10 +36,15 @@ public class SignUpController implements Initializable {
     private TextField extraField;
     @FXML
     private TextField usernameField;
-    @FXML
+    /* @FXML
     private PasswordField passwordField;
     @FXML
-    private PasswordField confirmField;
+    private PasswordField confirmField; */
+    @FXML
+    private PasswordInput passwordField;
+
+    @FXML
+    private PasswordInput confirmField;
     @FXML
     private Label errorLabel;
     @FXML
