@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="CENTER" spacing="14.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.LoginController">
+   <padding>
+      <Insets bottom="30.0" left="50.0" right="50.0" top="30.0" />
+   </padding>
+   <children>
+      <Label fx:id="titleLabel" styleClass="page-title" text="Login" />
+      <Label styleClass="page-subtitle" text="Healthcare Management System" />
+      <Region prefHeight="10.0" />
+      <TextField fx:id="usernameField" maxWidth="300.0" onAction="#handleLogin" prefWidth="300.0" promptText="Enter Username" styleClass="pill-field" />
+      <PasswordField fx:id="passwordField" maxWidth="300.0" onAction="#handleLogin" prefWidth="300.0" promptText="Enter Password" styleClass="pill-field" />
+      <Label fx:id="errorLabel" managed="false" maxWidth="300.0" styleClass="error-label" visible="false" />
+      <Button fx:id="loginBtn" onAction="#handleLogin" prefHeight="45.0" prefWidth="300.0" styleClass="primary-btn" text="Login" />
+      <Button fx:id="signUpBtn" onAction="#goSignUp" styleClass="link-btn" text="New here? Create an account" />
+      <Button fx:id="backBtn" onAction="#goBack" styleClass="link-btn" text="← Back" />
+   </children>
+</VBox>

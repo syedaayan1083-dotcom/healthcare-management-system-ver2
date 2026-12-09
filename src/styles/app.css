@@ -1,0 +1,104 @@
+/* MediCare+ shared look. Every screen uses these classes. */
+
+.root {
+    -fx-font-family: "Montserrat", "Segoe UI", sans-serif;
+}
+
+.page-title {
+    -fx-font-size: 32;
+    -fx-font-weight: bold;
+    -fx-text-fill: #202875;
+}
+
+.page-subtitle {
+    -fx-font-size: 15;
+    -fx-font-weight: bold;
+    -fx-text-fill: #64748b;
+}
+
+.hint-label {
+    -fx-font-size: 11;
+    -fx-text-fill: #94a3b8;
+    -fx-wrap-text: true;
+    -fx-text-alignment: center;
+}
+
+.error-label {
+    -fx-font-size: 13;
+    -fx-font-weight: bold;
+    -fx-text-fill: #dc2626;
+    -fx-wrap-text: true;
+    -fx-text-alignment: center;
+}
+
+/* Pill-shaped fields with the pink border */
+.pill-field, .pill-combo {
+    -fx-background-color: #F5F5F5;
+    -fx-background-radius: 30;
+    -fx-border-radius: 30;
+    -fx-border-color: pink;
+    -fx-border-width: 2;
+    -fx-font-size: 14;
+}
+
+.pill-field {
+    -fx-pref-height: 40;
+    -fx-padding: 6 16 6 16;
+}
+
+.pill-combo {
+    -fx-pref-height: 40;
+}
+
+.pill-field:focused, .pill-combo:focused {
+    -fx-border-color: #ec38bc;
+}
+
+/* Buttons */
+.primary-btn {
+    -fx-background-color: linear-gradient(to right, #4facfe, #00c6fb);
+    -fx-text-fill: white;
+    -fx-font-size: 16;
+    -fx-font-weight: bold;
+    -fx-background-radius: 15;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(79,172,254,0.4), 10, 0, 0, 4);
+}
+
+.primary-btn.role-admin   { -fx-background-color: linear-gradient(to right, #1e3a8a, #2563eb); }
+.primary-btn.role-patient { -fx-background-color: linear-gradient(to right, #00d2ff, #3a7bd5); }
+.primary-btn.role-doctor  { -fx-background-color: linear-gradient(to right, #ff5858, #f857a6); }
+
+.outline-btn {
+    -fx-background-color: white;
+    -fx-border-color: #4facfe;
+    -fx-border-width: 2;
+    -fx-border-radius: 15;
+    -fx-background-radius: 15;
+    -fx-text-fill: #2563eb;
+    -fx-font-size: 16;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.link-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #2563eb;
+    -fx-font-size: 13;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.link-btn:hover {
+    -fx-underline: true;
+}
+
+/* Sidebar button (teal pill) used inside portals */
+.sidebar-btn {
+    -fx-background-color: #0ecccc;
+    -fx-text-fill: white;
+    -fx-font-size: 16;
+    -fx-font-weight: bold;
+    -fx-background-radius: 20;
+    -fx-cursor: hand;
+}

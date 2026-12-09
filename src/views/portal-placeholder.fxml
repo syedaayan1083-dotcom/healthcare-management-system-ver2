@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.Pane?>
+
+<AnchorPane fx:id="portalPane" prefHeight="800.0" prefWidth="1400.0" style="-fx-background-color: #f4f8fb;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.PortalPlaceholderController">
+   <children>
+      <Pane prefHeight="800.0" prefWidth="250.0" style="-fx-background-color: linear-gradient(to bottom, #1e3a8a, #2563eb);">
+         <children>
+            <Label layoutX="40.0" layoutY="40.0" style="-fx-font-weight: bold; -fx-text-fill: white; -fx-font-size: 28;" text="MediCare+" />
+            <Button fx:id="logoutBtn" layoutX="85.0" layoutY="150.0" onAction="#handleLogout" styleClass="sidebar-btn" text="Logout" />
+         </children>
+      </Pane>
+      <Pane layoutX="250.0" prefHeight="80.0" prefWidth="1150.0" style="-fx-background-color: white; -fx-background-radius: 0 0 0 20;">
+         <children>
+            <Label layoutX="380.0" layoutY="20.0" style="-fx-font-weight: bold; -fx-font-size: 30; -fx-text-fill: #03396c;" text="Login Successful" />
+         </children>
+      </Pane>
+      <Pane fx:id="card" layoutX="300.0" layoutY="140.0" prefHeight="260.0" prefWidth="1050.0" style="-fx-background-color: white; -fx-background-radius: 20; -fx-border-radius: 20; -fx-border-color: #ff867c;">
+         <effect>
+            <DropShadow />
+         </effect>
+         <children>
+            <Label fx:id="welcomeLabel" layoutX="40.0" layoutY="40.0" style="-fx-font-weight: bold; -fx-font-size: 28; -fx-text-fill: #0f172a;" text="Welcome" />
+            <Label fx:id="roleLabel" layoutX="40.0" layoutY="100.0" style="-fx-font-weight: bold; -fx-font-size: 18; -fx-text-fill: #64748b;" text="Role" />
+            <Label fx:id="infoLabel" layoutX="40.0" layoutY="160.0" style="-fx-font-size: 16; -fx-text-fill: #2e5668;" text="info" />
+         </children>
+      </Pane>
+   </children>
+</AnchorPane>

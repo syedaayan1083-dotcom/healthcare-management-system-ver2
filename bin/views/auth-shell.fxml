@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.shape.Circle?>
+
+<AnchorPane fx:id="shellPane" prefHeight="600.0" prefWidth="1000.0" style="-fx-background-color: linear-gradient(to bottom right, #4facfe, #00f2fe);" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.AuthShellController">
+   <children>
+      <Pane prefHeight="600.0" prefWidth="450.0">
+         <children>
+            <Circle fill="WHITE" layoutX="84.0" layoutY="60.0" opacity="0.08" radius="120.0" />
+            <Circle fill="#2929b9" layoutX="443.0" layoutY="40.0" opacity="0.1" radius="120.0" />
+            <Circle fill="WHITE" layoutX="365.0" layoutY="516.0" opacity="0.1" radius="80.0" />
+            <Circle fill="WHITE" layoutX="64.0" layoutY="482.0" opacity="0.1" radius="50.0" />
+            <Label layoutX="110.0" layoutY="180.0" style="-fx-font-size: 40; -fx-text-fill: white; -fx-font-weight: bold;" text="MediCare+" />
+            <Label layoutX="25.0" layoutY="248.0" style="-fx-text-fill: white; -fx-font-size: 20;" text="Smart Healthcare Management System" />
+            <Pane layoutX="125.0" layoutY="316.0" prefHeight="80.0" prefWidth="180.0" style="-fx-background-color: rgba(255,255,255,0.15); -fx-background-radius: 20; -fx-border-radius: 20; -fx-border-color: rgba(255,255,255,0.2);">
+               <children>
+                  <Label layoutX="27.0" layoutY="27.0" style="-fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 20;" text="24/7 Service" />
+               </children>
+            </Pane>
+            <Label fx:id="crossLabel" layoutX="180.0" layoutY="390.0" style="-fx-font-size: 80; -fx-text-fill: #ff867c;" text="✚" />
+         </children>
+      </Pane>
+      <StackPane fx:id="pageHolder" layoutX="450.0" prefHeight="600.0" prefWidth="550.0" style="-fx-background-color: white; -fx-background-radius: 25 0 0 25;">
+         <effect>
+            <DropShadow offsetY="5.0" spread="0.1" />
+         </effect>
+      </StackPane>
+   </children>
+</AnchorPane>

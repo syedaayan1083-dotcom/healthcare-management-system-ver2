@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="CENTER" spacing="10.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.SignUpController">
+   <padding>
+      <Insets bottom="20.0" left="40.0" right="40.0" top="20.0" />
+   </padding>
+   <children>
+      <Label fx:id="titleLabel" styleClass="page-title" text="Sign Up" />
+      <GridPane hgap="10.0" vgap="10.0">
+         <columnConstraints>
+            <ColumnConstraints hgrow="ALWAYS" percentWidth="50.0" />
+            <ColumnConstraints hgrow="ALWAYS" percentWidth="50.0" />
+         </columnConstraints>
+         <children>
+            <TextField fx:id="nameField" maxWidth="Infinity" promptText="Full name" styleClass="pill-field" GridPane.columnSpan="2" />
+            <TextField fx:id="ageExpField" maxWidth="Infinity" styleClass="pill-field" GridPane.rowIndex="1" />
+            <ComboBox fx:id="genderBox" maxWidth="Infinity" promptText="Gender" styleClass="pill-combo" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <TextField fx:id="contactField" maxWidth="Infinity" promptText="Contact (11 digits)" styleClass="pill-field" GridPane.rowIndex="2" />
+            <TextField fx:id="extraField" maxWidth="Infinity" styleClass="pill-field" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+            <TextField fx:id="usernameField" maxWidth="Infinity" promptText="Choose a username" styleClass="pill-field" GridPane.columnSpan="2" GridPane.rowIndex="3" />
+            <PasswordField fx:id="passwordField" maxWidth="Infinity" promptText="Password" styleClass="pill-field" GridPane.rowIndex="4" />
+            <PasswordField fx:id="confirmField" maxWidth="Infinity" onAction="#handleSignUp" promptText="Confirm password" styleClass="pill-field" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+         </children>
+      </GridPane>
+      <Label maxWidth="470.0" styleClass="hint-label" text="Username: 3 to 30 letters, numbers, dot or underscore.   Password: at least 6 characters." />
+      <Label fx:id="errorLabel" managed="false" maxWidth="470.0" styleClass="error-label" visible="false" />
+      <Button fx:id="createBtn" onAction="#handleSignUp" prefHeight="45.0" prefWidth="300.0" styleClass="primary-btn" text="Create Account" />
+      <Button fx:id="backBtn" onAction="#goBack" styleClass="link-btn" text="← Back" />
+   </children>
+</VBox>
