@@ -14,8 +14,8 @@
       <Label styleClass="page-title" text="Welcome" />
       <Label styleClass="page-subtitle" text="Choose how you want to continue" />
       <Region prefHeight="14.0" />
-      <Button fx:id="adminBtn" onAction="#proceedAdmin" prefHeight="50.0" prefWidth="300.0" styleClass="primary-btn,role-admin" text="🛡  Proceed as Admin" />
-      <Button fx:id="patientBtn" onAction="#proceedPatient" prefHeight="50.0" prefWidth="300.0" styleClass="primary-btn,role-patient" text="🧑  Proceed as Patient" />
-      <Button fx:id="doctorBtn" onAction="#proceedDoctor" prefHeight="50.0" prefWidth="300.0" styleClass="primary-btn,role-doctor" text="🩺  Proceed as Doctor" />
+      <Button fx:id="adminBtn" onAction="#proceedAdmin" prefHeight="50.0" prefWidth="300.0" styleClass="primary-btn,role-admin" text="⚙  Proceed as Admin" />
+      <Button fx:id="patientBtn" onAction="#proceedPatient" prefHeight="50.0" prefWidth="300.0" styleClass="primary-btn,role-patient" text="☺  Proceed as Patient" />
+      <Button fx:id="doctorBtn" onAction="#proceedDoctor" prefHeight="50.0" prefWidth="300.0" styleClass="primary-btn,role-doctor" text="⚕  Proceed as Doctor" />
    </children>
 </VBox>

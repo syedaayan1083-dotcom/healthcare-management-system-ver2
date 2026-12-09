@@ -6,20 +6,23 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.Pane?>
 
-<AnchorPane fx:id="portalPane" prefHeight="800.0" prefWidth="1400.0" style="-fx-background-color: #f4f8fb;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.PortalPlaceholderController">
+<AnchorPane fx:id="portalPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="700.0" prefWidth="1365.0" style="-fx-background-color: #f4f8fb;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.PortalPlaceholderController">
    <children>
-      <Pane prefHeight="800.0" prefWidth="250.0" style="-fx-background-color: linear-gradient(to bottom, #1e3a8a, #2563eb);">
+      <Pane prefHeight="700.0" prefWidth="250.0" style="-fx-background-color: linear-gradient(to bottom, #1e3a8a, #2563eb);">
          <children>
             <Label layoutX="40.0" layoutY="40.0" style="-fx-font-weight: bold; -fx-text-fill: white; -fx-font-size: 28;" text="MediCare+" />
             <Button fx:id="logoutBtn" layoutX="85.0" layoutY="150.0" onAction="#handleLogout" styleClass="sidebar-btn" text="Logout" />
          </children>
       </Pane>
-      <Pane layoutX="250.0" prefHeight="80.0" prefWidth="1150.0" style="-fx-background-color: white; -fx-background-radius: 0 0 0 20;">
+      <Pane layoutX="260.0" layoutY="10.0" prefHeight="80.0" prefWidth="1090.0" style="-fx-background-color: white; -fx-background-radius: 40;">
          <children>
             <Label layoutX="380.0" layoutY="20.0" style="-fx-font-weight: bold; -fx-font-size: 30; -fx-text-fill: #03396c;" text="Login Successful" />
          </children>
+         <effect>
+            <DropShadow />
+         </effect>
       </Pane>
-      <Pane fx:id="card" layoutX="300.0" layoutY="140.0" prefHeight="260.0" prefWidth="1050.0" style="-fx-background-color: white; -fx-background-radius: 20; -fx-border-radius: 20; -fx-border-color: #ff867c;">
+      <Pane fx:id="card" layoutX="285.0" layoutY="140.0" prefHeight="260.0" prefWidth="1050.0" style="-fx-background-color: white; -fx-background-radius: 20; -fx-border-radius: 20; -fx-border-color: #ff867c;">
          <effect>
             <DropShadow />
          </effect>
