@@ -27,9 +27,9 @@
             <ComboBox fx:id="genderBox" maxWidth="Infinity" promptText="Gender" styleClass="pill-combo" GridPane.columnIndex="1" GridPane.rowIndex="1" />
             <TextField fx:id="contactField" maxWidth="Infinity" promptText="Contact (11 digits)" styleClass="pill-field" GridPane.rowIndex="2" />
             <TextField fx:id="extraField" maxWidth="Infinity" styleClass="pill-field" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-            <TextField fx:id="usernameField" maxWidth="Infinity" promptText="Choose a username" styleClass="pill-field" GridPane.columnSpan="2" GridPane.rowIndex="3" />
-            <PasswordInput fx:id="passwordField"  maxWidth="Infinity" promptText="Password" GridPane.rowIndex="4" />
-            <PasswordInput fx:id="confirmField"  maxWidth="Infinity"  onAction="#handleSignUp"  promptText="Confirm password"   GridPane.columnIndex="1"  GridPane.rowIndex="4" />
+            <TextField fx:id="usernameField" maxWidth="Infinity" promptText="Choose a username                                                                            👤" styleClass="pill-field" GridPane.columnSpan="2" GridPane.rowIndex="3" />
+            <PasswordInput fx:id="passwordField"  maxWidth="Infinity" promptText="Password                              🔒" GridPane.rowIndex="4" />
+            <PasswordInput fx:id="confirmField"  maxWidth="Infinity"  onAction="#handleSignUp"  promptText="Confirm password              🔒"   GridPane.columnIndex="1"  GridPane.rowIndex="4" />
          </children>
       </GridPane>
       <Label maxWidth="470.0" styleClass="hint-label" text="Username: 3 to 30 letters, numbers, dot or underscore.   Password: at least 6 characters." />
