@@ -1,0 +1,190 @@
+/* Admin portal look. Loaded by admin-shell.fxml, so every admin page inherits it.
+   Each page picks a colour theme with styleClass="themed,theme-xxx". */
+
+/* ---- theme colours (-t1 -> -t2 gradient, -tsel = selected row) ---- */
+.theme-blue   { -t1: #00d2ff; -t2: #3a7bd5; -tsel: #bfdbfe; }
+.theme-pink   { -t1: #ff5858; -t2: #f857a6; -tsel: #febfe4; }
+.theme-purple { -t1: #7303c0; -t2: #ec38bc; -tsel: #e4b8fa; }
+.theme-green  { -t1: #479f78; -t2: #46c34c; -tsel: #b7f0d2; }
+.theme-gold   { -t1: #f7971e; -t2: #ffd200; -tsel: #ffe9a8; }
+
+/* ---- frame: sidebar + title bar ---- */
+.sidebar { -fx-background-color: linear-gradient(to bottom, #1e3a8a, #2563eb); }
+.brand { -fx-font-size: 28; -fx-font-weight: bold; -fx-text-fill: white; }
+
+.nav-btn {
+    -fx-background-color: #0ecccc;
+    -fx-text-fill: white;
+    -fx-font-size: 15;
+    -fx-font-weight: bold;
+    -fx-background-radius: 20;
+    -fx-cursor: hand;
+}
+.nav-btn.active { -fx-background-color: white; -fx-text-fill: #1e3a8a; }
+
+.title-bar {
+    -fx-background-color: white;
+    -fx-background-radius: 40;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.12), 10, 0, 0, 3);
+}
+.title-text { -fx-font-size: 28; -fx-font-weight: bold; -fx-text-fill: #03396c; }
+
+/* ---- cards ---- */
+.card {
+    -fx-background-color: white;
+    -fx-background-radius: 20;
+    -fx-border-radius: 20;
+    -fx-border-color: #ff867c;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.18), 12, 0.1, 0, 3);
+}
+.card-title { -fx-font-size: 20; -fx-font-weight: bold; -fx-text-fill: #0f172a; }
+.field-label { -fx-font-size: 13; -fx-font-weight: bold; -fx-text-fill: #0f172a; }
+.search-label { -fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #2e5668; }
+.note-label { -fx-font-size: 12; -fx-text-fill: #64748b; }
+
+.stat-title { -fx-font-size: 15; -fx-font-weight: bold; -fx-text-fill: #64748b; }
+.stat-value { -fx-font-size: 26; -fx-font-weight: bold; -fx-text-fill: #0f172a; }
+.stat-icon  { -fx-font-size: 34; }
+
+/* ---- themed parts ---- */
+.themed .card-title { -fx-text-fill: -t2; }
+.themed .pill-field, .themed .pill-combo { -fx-border-color: -t2; }
+.themed .pill-field:focused, .themed .pill-combo:focused { -fx-border-color: -t1; }
+.pill-combo .text-field { -fx-background-color: transparent; }
+
+.form-btn {
+    -fx-text-fill: white;
+    -fx-font-size: 14;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+    -fx-pref-width: 130;
+    -fx-pref-height: 34;
+}
+.themed .form-btn { -fx-background-color: linear-gradient(to right, -t1, -t2); }
+
+/* ---- tables ---- */
+.table-view {
+    -fx-background-color: white;
+    -fx-background-radius: 15;
+    -fx-border-radius: 15;
+    -fx-border-color: #dbeafe;
+    -fx-padding: 5;
+}
+.table-view .column-header-background { -fx-background-radius: 15 15 0 0; }
+.themed .table-view .column-header-background { -fx-background-color: linear-gradient(to right, -t1, -t2); }
+.table-view .column-header { -fx-background-color: transparent; }
+.table-view .column-header .label { -fx-text-fill: white; -fx-font-size: 14; -fx-font-weight: bold; }
+.table-view .filler { -fx-background-color: transparent; }
+.table-row-cell {
+    -fx-background-color: white;
+    -fx-border-color: transparent transparent #f1f5f9 transparent;
+    -fx-font-size: 13;
+}
+.table-row-cell:hover { -fx-background-color: #eff6ff; }
+.themed .table-row-cell:selected { -fx-background-color: -tsel; }
+.table-cell { -fx-alignment: CENTER_LEFT; -fx-padding: 8 10 8 10; -fx-text-fill: #0f172a; }
+.table-row-cell:selected .table-cell { -fx-text-fill: #0f172a; }
+.table-view .scroll-bar:vertical, .table-view .scroll-bar:horizontal { -fx-background-color: transparent; }
+.themed .table-view .scroll-bar .thumb { -fx-background-color: -tsel; -fx-background-radius: 10; }
+
+/* ---- dashboard charts ---- */
+.dash-pie .chart-pie.default-color0 { -fx-pie-color: #46c34c; }
+.dash-pie .chart-pie.default-color1 { -fx-pie-color: #ff867c; }
+.dash-bar .chart-bar { -fx-bar-fill: #7303c0; }
+.dash-bar .chart-legend { visibility: hidden; -fx-pref-height: 0; }
+
+/* =========================================
+   MEDICARE+ DATE PICKER
+   ========================================= */
+
+/* Main date field */
+.themed .pill-date-picker {
+    -fx-background-color: #F5F5F5;
+    -fx-background-radius: 30;
+    -fx-border-radius: 30;
+    -fx-border-color: -t2;
+    -fx-border-width: 2;
+    -fx-pref-height: 40;
+    -fx-font-size: 14;
+}
+
+/* Date text area */
+.themed .pill-date-picker .text-field {
+    -fx-background-color: transparent;
+    -fx-background-radius: 30;
+    -fx-border-color: transparent;
+    -fx-text-fill: #334155;
+    -fx-padding: 6 0 6 12;
+    -fx-font-size: 14;
+}
+
+/* Calendar button */
+.themed .pill-date-picker > .arrow-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 0 30 30 0;
+    -fx-border-color: transparent;
+    -fx-cursor: hand;
+}
+
+/* Calendar arrow */
+.themed .pill-date-picker > .arrow-button > .arrow {
+    -fx-background-color: -t2;
+}
+
+/* Hover effect on calendar button */
+.themed .pill-date-picker > .arrow-button:hover {
+    -fx-background-color: derive(-t2, 85%);
+}
+
+/* Focused date field */
+.themed .pill-date-picker:focused {
+    -fx-border-color: -t1;
+    -fx-background-color: white;
+}
+
+/* =========================================
+   CALENDAR POPUP
+   ========================================= */
+
+.date-picker-popup {
+    -fx-background-color: white;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+}
+
+/* Calendar header */
+.date-picker-popup > .month-year-pane {
+    -fx-background-color: linear-gradient(to right, #7303c0, #ec38bc);
+    -fx-background-radius: 10 10 0 0;
+}
+
+.date-picker-popup > .month-year-pane .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+/* Calendar day cells */
+.date-picker-popup .day-cell {
+    -fx-background-color: white;
+    -fx-text-fill: #334155;
+    -fx-background-radius: 8;
+}
+
+/* Hover over a date */
+.date-picker-popup .day-cell:hover {
+    -fx-background-color: #f3d5f0;
+}
+
+/* Selected date */
+.date-picker-popup .selected {
+    -fx-background-color: #ec38bc;
+    -fx-text-fill: white;
+}
+
+/* Today's date */
+.date-picker-popup .today {
+    -fx-border-color: #7303c0;
+    -fx-border-radius: 8;
+}

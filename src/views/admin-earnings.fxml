@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="20.0" styleClass="themed,theme-gold" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.AdminEarningsController">
+   <padding>
+      <Insets bottom="20.0" left="25.0" right="25.0" top="10.0" />
+   </padding>
+   <children>
+      <HBox spacing="20.0">
+         <children>
+            <HBox fx:id="earnedCard" alignment="CENTER_LEFT" maxWidth="Infinity" prefHeight="110.0" styleClass="card" HBox.hgrow="ALWAYS">
+               <padding><Insets left="25.0" right="20.0" /></padding>
+               <children>
+                  <VBox spacing="8.0">
+                     <children>
+                        <Label styleClass="stat-title" text="Total Earned (Paid bills)" />
+                        <Label fx:id="earnedLabel" styleClass="stat-value" text="Rs 0" />
+                     </children>
+                  </VBox>
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Label styleClass="stat-icon" text="💰" />
+               </children>
+            </HBox>
+            <HBox fx:id="pendingCard" alignment="CENTER_LEFT" maxWidth="Infinity" prefHeight="110.0" styleClass="card" HBox.hgrow="ALWAYS">
+               <padding><Insets left="25.0" right="20.0" /></padding>
+               <children>
+                  <VBox spacing="8.0">
+                     <children>
+                        <Label styleClass="stat-title" text="Pending (Unpaid bills)" />
+                        <Label fx:id="pendingLabel" styleClass="stat-value" text="Rs 0" />
+                     </children>
+                  </VBox>
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Label styleClass="stat-icon" text="⏳" />
+               </children>
+            </HBox>
+         </children>
+      </HBox>
+      <VBox fx:id="tableCard" spacing="10.0" styleClass="card" VBox.vgrow="ALWAYS">
+         <padding>
+            <Insets bottom="20.0" left="20.0" right="20.0" top="15.0" />
+         </padding>
+         <children>
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+               <children>
+                  <Label styleClass="card-title" text="Earnings per Doctor" />
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Label styleClass="search-label" text="Search Doctor" />
+                  <TextField fx:id="searchField" prefWidth="300.0" promptText="Search by name..." styleClass="pill-field" />
+               </children>
+            </HBox>
+            <Label styleClass="note-label" text="Only PAID bills count as earnings. Unpaid bills appear under Pending." />
+            <TableView fx:id="table" VBox.vgrow="ALWAYS">
+               <columnResizePolicy>
+                  <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+               </columnResizePolicy>
+               <columns>
+                  <TableColumn fx:id="idCol" maxWidth="70.0" text="ID" />
+                  <TableColumn fx:id="nameCol" text="Doctor" />
+                  <TableColumn fx:id="specCol" text="Specialization" />
+                  <TableColumn fx:id="paidCol" text="Paid Bills" />
+                  <TableColumn fx:id="earnedCol" text="Total Earnings" />
+                  <TableColumn fx:id="pendingCol" text="Pending" />
+               </columns>
+            </TableView>
+         </children>
+      </VBox>
+   </children>
+</VBox>

@@ -64,7 +64,8 @@ public class LoginController implements Initializable {
         try {
             AuthService.LoginResult result = AuthService.login(role, username, password);
             Session.logIn(role, result.id(), result.displayName());
-            SceneNavigator.showPortal("portal-placeholder");   // real dashboards come in Parts C, D, E
+            //SceneNavigator.showPortal("portal-placeholder");   // real dashboards come in Parts C, D, E
+            SceneNavigator.showPortal(role == Role.ADMIN ? "admin-shell" : "portal-placeholder");
         } catch (AuthException e) {
             showError(e.getMessage());
             passwordField.clear();
