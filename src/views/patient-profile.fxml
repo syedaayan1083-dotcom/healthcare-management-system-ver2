@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane fitToWidth="true" hbarPolicy="NEVER" maxHeight="Infinity" maxWidth="Infinity" styleClass="page-scroll" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.PatientProfileController">
+   <content>
+      <VBox spacing="20.0" styleClass="themed,theme-blue">
+         <padding>
+            <Insets bottom="25.0" left="25.0" right="25.0" top="10.0" />
+         </padding>
+         <children>
+            <HBox alignment="TOP_LEFT" spacing="20.0">
+               <children>
+                  <VBox fx:id="photoCard" alignment="TOP_CENTER" maxWidth="270.0" minWidth="270.0" prefWidth="270.0" spacing="12.0" styleClass="card">
+                     <padding>
+                        <Insets bottom="20.0" left="20.0" right="20.0" top="18.0" />
+                     </padding>
+                     <children>
+                        <Label styleClass="card-title" text="My Photo" />
+                        <StackPane fx:id="avatarHolder" />
+                        <Label fx:id="nameLabel" maxWidth="230.0" styleClass="person-name" text="Name" />
+                        <Label fx:id="usernameLabel" styleClass="person-user" text="username" />
+                        <Button fx:id="uploadBtn" onAction="#uploadPhoto" styleClass="form-btn" text="Upload Photo" />
+                        <Button fx:id="removeBtn" onAction="#removePhoto" styleClass="form-btn" text="Remove Photo" />
+                        <Label maxWidth="230.0" styleClass="note-label" text="JPG, PNG, GIF or BMP, up to 2 MB. It is cropped to a square." wrapText="true" />
+                     </children>
+                  </VBox>
+                  <VBox fx:id="formCard" maxWidth="Infinity" spacing="14.0" styleClass="card" HBox.hgrow="ALWAYS">
+                     <padding>
+                        <Insets bottom="20.0" left="25.0" right="25.0" top="18.0" />
+                     </padding>
+                     <children>
+                        <Label styleClass="card-title" text="My Details" />
+                        <FlowPane hgap="18.0" vgap="12.0">
+                           <children>
+                              <VBox spacing="4.0">
+                                 <children>
+                                    <Label styleClass="field-label" text="Full name" />
+                                    <TextField fx:id="nameField" prefWidth="260.0" styleClass="pill-field" />
+                                 </children>
+                              </VBox>
+                              <VBox spacing="4.0">
+                                 <children>
+                                    <Label styleClass="field-label" text="Age" />
+                                    <TextField fx:id="ageField" prefWidth="90.0" styleClass="pill-field" />
+                                 </children>
+                              </VBox>
+                              <VBox spacing="4.0">
+                                 <children>
+                                    <Label styleClass="field-label" text="Gender" />
+                                    <ComboBox fx:id="genderBox" prefWidth="130.0" promptText="Gender" styleClass="pill-combo" />
+                                 </children>
+                              </VBox>
+                              <VBox spacing="4.0">
+                                 <children>
+                                    <Label styleClass="field-label" text="Contact (11 digits)" />
+                                    <TextField fx:id="contactField" prefWidth="190.0" styleClass="pill-field" />
+                                 </children>
+                              </VBox>
+                              <VBox spacing="4.0">
+                                 <children>
+                                    <Label styleClass="field-label" text="Blood group" />
+                                    <ComboBox fx:id="bloodBox" prefWidth="150.0" styleClass="pill-combo" />
+                                 </children>
+                              </VBox>
+                              <VBox spacing="4.0">
+                                 <children>
+                                    <Label styleClass="field-label" text="Disease / condition" />
+                                    <TextField fx:id="diseaseField" prefWidth="240.0" styleClass="pill-field" />
+                                 </children>
+                              </VBox>
+                              <VBox spacing="4.0">
+                                 <children>
+                                    <Label styleClass="field-label" text="Email (optional)" />
+                                    <TextField fx:id="emailField" prefWidth="270.0" promptText="name@example.com" styleClass="pill-field" />
+                                 </children>
+                              </VBox>
+                              <VBox spacing="4.0">
+                                 <children>
+                                    <Label styleClass="field-label" text="Address (optional)" />
+                                    <TextField fx:id="addressField" prefWidth="420.0" styleClass="pill-field" />
+                                 </children>
+                              </VBox>
+                              <VBox spacing="4.0">
+                                 <children>
+                                    <Label styleClass="field-label" text="Medical notes (optional - allergies, medicines...)" />
+                                    <TextArea fx:id="notesArea" prefHeight="80.0" prefRowCount="3" prefWidth="700.0" styleClass="pill-area" wrapText="true" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </FlowPane>
+                        <HBox spacing="16.0">
+                           <children>
+                              <Button fx:id="saveBtn" onAction="#saveProfile" styleClass="form-btn" text="Save Changes" />
+                              <Button fx:id="resetBtn" onAction="#resetForm" styleClass="form-btn" text="Reset" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+            <VBox fx:id="dangerCard" spacing="10.0" styleClass="card,danger-card">
+               <padding>
+                  <Insets bottom="20.0" left="25.0" right="25.0" top="18.0" />
+               </padding>
+               <children>
+                  <Label styleClass="danger-title" text="Delete My Account" />
+                  <Label styleClass="note-label" text="This permanently erases your profile, photo and appointments, and frees your username. Bills you have already PAID stay in the hospital records (your name is replaced by 'Deleted Patient'). Bills you have NOT paid stay as well, so the hospital can still collect them. This cannot be undone." wrapText="true" />
+                  <Button fx:id="deleteAccountBtn" onAction="#deleteAccount" styleClass="danger-btn" text="Delete My Account" />
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </content>
+</ScrollPane>

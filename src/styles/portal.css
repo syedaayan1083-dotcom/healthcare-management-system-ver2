@@ -1,0 +1,53 @@
+/* Extras shared by the Patient and Doctor portals.
+   (The base look - sidebar, cards, tables, buttons - comes from admin.css.) */
+
+.brand-sub { -fx-font-size: 13; -fx-font-weight: bold; -fx-text-fill: #bfdbfe; }
+
+/* ---- scrolling pages (Profile) ---- */
+.page-scroll, .page-scroll > .viewport { -fx-background-color: transparent; }
+.page-scroll .scroll-bar:vertical { -fx-background-color: transparent; }
+.page-scroll .scroll-bar .thumb { -fx-background-color: #93c5fd; -fx-background-radius: 10; }
+
+/* ---- greeting card on the dashboards ---- */
+.hello-title { -fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #0f172a; }
+.hello-sub   { -fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #64748b; -fx-wrap-text: true; }
+
+/* Money numbers are longer than counters, so the font is a little smaller.
+   Their Labels ALSO get a fixed width in the FXML so counting up never makes the card wobble. */
+.stat-value-sm { -fx-font-size: 22; -fx-font-weight: bold; -fx-text-fill: #0f172a; }
+
+/* ---- profile ---- */
+.person-name { -fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #0f172a; -fx-wrap-text: true; -fx-text-alignment: center; }
+.person-user { -fx-font-size: 13; -fx-font-weight: bold; -fx-text-fill: #64748b; }
+
+.pill-area {
+    -fx-control-inner-background: #F5F5F5;
+    -fx-background-color: #F5F5F5;
+    -fx-background-radius: 20;
+    -fx-border-radius: 20;
+    -fx-border-width: 2;
+    -fx-border-color: pink;
+    -fx-font-size: 14;
+    -fx-padding: 4;
+}
+.pill-area .content { -fx-background-color: #F5F5F5; -fx-background-radius: 16; }
+.pill-area .scroll-pane { -fx-background-color: transparent; }
+.themed .pill-area { -fx-border-color: -t2; }
+.themed .pill-area:focused { -fx-border-color: -t1; }
+
+/* A field the user can see but not type in (the automatic bill amount) */
+.pill-field.readonly { -fx-background-color: #e8eef6; -fx-text-fill: #1e293b; -fx-font-weight: bold; }
+
+/* ---- dangerous things (Delete Account) ---- */
+.danger-card { -fx-border-color: #ef4444; }
+.danger-title { -fx-font-size: 20; -fx-font-weight: bold; -fx-text-fill: #dc2626; }
+.danger-btn {
+    -fx-background-color: linear-gradient(to right, #ef4444, #b91c1c);
+    -fx-text-fill: white;
+    -fx-font-size: 14;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+    -fx-pref-height: 36;
+    -fx-pref-width: 190;
+}

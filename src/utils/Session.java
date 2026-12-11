@@ -15,6 +15,7 @@ public final class Session {
     public static void setRole(Role r) { role = r; }
     public static int getUserId() { return userId; }
     public static String getDisplayName() { return displayName; }
+    public static void setDisplayName(String name) { displayName = name; }
 
     public static void logIn(Role r, int id, String name) {
         role = r;
