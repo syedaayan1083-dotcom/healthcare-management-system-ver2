@@ -12,7 +12,6 @@ public class Main extends Application {
     public void start(Stage stage) {
         stage.setTitle("MediCare+ | Healthcare Management System");
         SceneNavigator.init(stage);
-
         try {
             AdminSeeder.seedIfEmpty();             // creates the admin account on the first run
         } catch (Exception e) {
@@ -22,12 +21,11 @@ public class Main extends Application {
             alert.setContentText("Could not reach the database:\n" + e.getMessage());
             alert.showAndWait();
         }
-
         SceneNavigator.showAuth("role-select");
         stage.show();
         stage.centerOnScreen();
     }
-
+    
     public static void main(String[] args) {
         launch(args);
     }

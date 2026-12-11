@@ -43,38 +43,95 @@ public final class AppointmentService {
     }
 
     public static void add(int patientId, int doctorId, LocalDate date, LocalTime time,
-                           String type, String status) throws DataException {
+                       String type, String status) throws DataException {
+        // Keep the existing appointment validation.
         validate(date, time, status);
         String sql = "INSERT INTO appointments (patient_id, doctor_id, appointment_date, "
                 + "appointment_time, appointment_type, status) VALUES (?, ?, ?, ?, ?, ?)";
-        try (Connection c = Db.open(); PreparedStatement ps = c.prepareStatement(sql)) {
-            ps.setInt(1, patientId);
-            ps.setInt(2, doctorId);
-            ps.setDate(3, java.sql.Date.valueOf(date));
-            ps.setTime(4, java.sql.Time.valueOf(time));
-            ps.setString(5, type);
-            ps.setString(6, status);
-            ps.executeUpdate();
+        try (Connection c = Db.open()) {
+            // Start a transaction so the doctor's row lock remains active
+            // until the appointment has been inserted.
+            c.setAutoCommit(false);
+            try 
+            {
+                // Only Pending appointments need to pass the availability check.
+                if ("Pending".equals(status)) {
+                // Check whether an existing surgery blocks this appointment.
+                DoctorAvailabilityService.checkSurgeryAvailability(c, doctorId, date, time, -1);
+                // If this new appointment is a surgery, make sure
+                // no other appointment is already booked during its
+                // following three-hour blocking period.
+                if ("Surgery".equals(type)) {
+                    DoctorAvailabilityService.checkNoAppointmentsDuringNewSurgery(c, doctorId, date, time, -1);
+                }}
+                try (PreparedStatement ps = c.prepareStatement(sql)) {
+                    ps.setInt(1, patientId);
+                    ps.setInt(2, doctorId);
+                    ps.setDate(3, java.sql.Date.valueOf(date));
+                    ps.setTime(4, java.sql.Time.valueOf(time));
+                    ps.setString(5, type);
+                    ps.setString(6, status);
+                    ps.executeUpdate();
+                }
+                // Save the appointment and release the lock.
+                c.commit();
+            } catch (DataException e) {
+                // If the availability check fails, undo the transaction.
+                c.rollback();
+                throw e;
+            } catch (SQLException e) {
+                // If the database insert fails, undo the transaction.
+                c.rollback();
+                throw translate(e);
+            }
         } catch (SQLException e) {
             throw translate(e);
         }
     }
 
     public static void update(int id, int patientId, int doctorId, LocalDate date, LocalTime time,
-                              String type, String status) throws DataException {
+                          String type, String status) throws DataException {
+        // Keep the existing appointment validation.
         validate(date, time, status);
         String sql = "UPDATE appointments SET patient_id = ?, doctor_id = ?, appointment_date = ?, "
                 + "appointment_time = ?, appointment_type = ?, status = ?, updated_at = now() WHERE id = ?";
-        try (Connection c = Db.open(); PreparedStatement ps = c.prepareStatement(sql)) {
-            ps.setInt(1, patientId);
-            ps.setInt(2, doctorId);
-            ps.setDate(3, java.sql.Date.valueOf(date));
-            ps.setTime(4, java.sql.Time.valueOf(time));
-            ps.setString(5, type);
-            ps.setString(6, status);
-            ps.setInt(7, id);
-            if (ps.executeUpdate() == 0) {
-                throw new DataException("That appointment no longer exists.");
+        try (Connection c = Db.open()) {
+            // Start a transaction so the doctor's row lock stays active
+            // until the appointment has been updated.
+            c.setAutoCommit(false);
+            try 
+            {
+                // Only Pending appointments need to pass the availability check.
+                // Pass the current appointment ID so it does not block itself.
+                if ("Pending".equals(status)) {
+                // Check whether an existing surgery blocks this appointment.
+                // The current appointment ID is ignored.
+                DoctorAvailabilityService.checkSurgeryAvailability(c, doctorId, date, time, id);
+                // If Admin is creating or rescheduling this appointment as
+                // a Surgery, check the following three-hour period as well.
+                if ("Surgery".equals(type)) {
+                    DoctorAvailabilityService.checkNoAppointmentsDuringNewSurgery(c, doctorId, date, time, id);
+                }}
+                try (PreparedStatement ps = c.prepareStatement(sql)) {
+                    ps.setInt(1, patientId);
+                    ps.setInt(2, doctorId);
+                    ps.setDate(3, java.sql.Date.valueOf(date));
+                    ps.setTime(4, java.sql.Time.valueOf(time));
+                    ps.setString(5, type);
+                    ps.setString(6, status);
+                    ps.setInt(7, id);
+                    if (ps.executeUpdate() == 0) {
+                        throw new DataException("That appointment no longer exists.");
+                    }
+                }
+                // Save the changes.
+                c.commit();
+            } catch (DataException e) {
+                c.rollback();
+                throw e;
+            } catch (SQLException e) {
+                c.rollback();
+                throw translate(e);
             }
         } catch (SQLException e) {
             throw translate(e);

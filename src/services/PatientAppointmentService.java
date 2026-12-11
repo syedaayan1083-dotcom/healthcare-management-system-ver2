@@ -48,21 +48,47 @@ public final class PatientAppointmentService {
     }
 
     public static void book(int patientId, int doctorId, LocalDate date, LocalTime time,
-                            String type, String reason) throws DataException {
+                        String type, String reason) throws DataException {
+        // Check that the date, time, type and reason are valid.
         validate(date, time, type, reason);
         String sql = "INSERT INTO appointments (patient_id, doctor_id, appointment_date, "
                 + "appointment_time, appointment_type, status, reason) "
                 + "VALUES (?, ?, ?, ?, ?, 'Pending', ?)";
         try (Connection c = Db.open()) {
-            requireFree(c, patientId, date, time, -1);
-            try (PreparedStatement ps = c.prepareStatement(sql)) {
-                ps.setInt(1, patientId);
-                ps.setInt(2, doctorId);
-                ps.setDate(3, java.sql.Date.valueOf(date));
-                ps.setTime(4, java.sql.Time.valueOf(time));
-                ps.setString(5, type);
-                ps.setString(6, clean(reason));
-                ps.executeUpdate();
+            // Start a transaction.
+            c.setAutoCommit(false);
+            try {
+                // Check whether a surgery blocks this requested time.
+                // -1 means this is a new appointment, not an existing one being edited.
+                // Check whether an existing surgery blocks this appointment.
+                DoctorAvailabilityService.checkSurgeryAvailability(c, doctorId, date, time, -1);
+                // If the patient is booking a Surgery, make sure
+                // no other appointment is already booked during
+                // the following three-hour period.
+                if ("Surgery".equals(type)) {
+                    DoctorAvailabilityService.checkNoAppointmentsDuringNewSurgery(c, doctorId, date, time, -1);
+                }
+                // Keep the existing rule: a patient cannot have two
+                // active appointments at the same date and time.
+                requireFree(c, patientId, date, time, -1);
+                // Insert the new appointment.
+                try (PreparedStatement ps = c.prepareStatement(sql)) {
+                    ps.setInt(1, patientId);
+                    ps.setInt(2, doctorId);
+                    ps.setDate(3, java.sql.Date.valueOf(date));
+                    ps.setTime(4, java.sql.Time.valueOf(time));
+                    ps.setString(5, type);
+                    ps.setString(6, clean(reason));
+                    ps.executeUpdate();
+                }
+                // Save the booking.
+                c.commit();
+            } catch (DataException e) {
+                c.rollback();
+                throw e;
+            } catch (SQLException e) {
+                c.rollback();
+                throw translate(e);
             }
         } catch (SQLException e) {
             throw translate(e);
@@ -70,24 +96,49 @@ public final class PatientAppointmentService {
     }
 
     public static void update(int patientId, int id, int doctorId, LocalDate date, LocalTime time,
-                              String type, String reason) throws DataException {
+                          String type, String reason) throws DataException {
+        // Validate the new appointment details.
         validate(date, time, type, reason);
         String sql = "UPDATE appointments SET doctor_id = ?, appointment_date = ?, appointment_time = ?, "
                 + "appointment_type = ?, reason = ?, updated_at = now() "
                 + "WHERE id = ? AND patient_id = ? AND status = 'Pending'";
         try (Connection c = Db.open()) {
-            requireFree(c, patientId, date, time, id);
-            try (PreparedStatement ps = c.prepareStatement(sql)) {
-                ps.setInt(1, doctorId);
-                ps.setDate(2, java.sql.Date.valueOf(date));
-                ps.setTime(3, java.sql.Time.valueOf(time));
-                ps.setString(4, type);
-                ps.setString(5, clean(reason));
-                ps.setInt(6, id);
-                ps.setInt(7, patientId);
-                if (ps.executeUpdate() == 0) {
-                    throw new DataException(LOCKED);
+            // Start a transaction.
+            c.setAutoCommit(false);
+            try {
+                // Check whether a surgery blocks the new appointment time.
+                // Pass the existing appointment ID so it does not block itself.
+                // Check whether an existing surgery blocks this appointment.
+                DoctorAvailabilityService.checkSurgeryAvailability(c, doctorId, date, time, id);
+                // If the updated appointment is a Surgery, check
+                // the following three-hour period for existing appointments.
+                if ("Surgery".equals(type)) {
+                    DoctorAvailabilityService.checkNoAppointmentsDuringNewSurgery(c, doctorId, date, time, id);
                 }
+                // Preserve the existing rule that a patient cannot have
+                // two active appointments at the same date and time.
+                requireFree(c, patientId, date, time, id);
+                // Update the appointment.
+                try (PreparedStatement ps = c.prepareStatement(sql)) {
+                    ps.setInt(1, doctorId);
+                    ps.setDate(2, java.sql.Date.valueOf(date));
+                    ps.setTime(3, java.sql.Time.valueOf(time));
+                    ps.setString(4, type);
+                    ps.setString(5, clean(reason));
+                    ps.setInt(6, id);
+                    ps.setInt(7, patientId);
+                    if (ps.executeUpdate() == 0) {
+                        throw new DataException(LOCKED);
+                    }
+                }
+                // Save the changes.
+                c.commit();
+            } catch (DataException e) {
+                c.rollback();
+                throw e;
+            } catch (SQLException e) {
+                c.rollback();
+                throw translate(e);
             }
         } catch (SQLException e) {
             throw translate(e);
