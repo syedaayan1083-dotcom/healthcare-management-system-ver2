@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="20.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.DoctorDashboardController">
+   <padding>
+      <Insets bottom="20.0" left="25.0" right="25.0" top="10.0" />
+   </padding>
+   <children>
+      <HBox fx:id="greetCard" alignment="CENTER_LEFT" spacing="20.0" styleClass="card">
+         <padding>
+            <Insets bottom="14.0" left="22.0" right="22.0" top="14.0" />
+         </padding>
+         <children>
+            <StackPane fx:id="avatarHolder" />
+            <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label fx:id="welcomeLabel" styleClass="hello-title" text="Welcome" />
+                  <Label fx:id="nextLabel" styleClass="hello-sub" text="Loading your appointments..." />
+               </children>
+            </VBox>
+            <Label styleClass="stat-icon" style="-fx-text-fill: #ff867c;" text="✚" />
+         </children>
+      </HBox>
+      <HBox spacing="20.0">
+         <children>
+            <HBox fx:id="appointmentsCard" alignment="CENTER_LEFT" maxWidth="Infinity" minHeight="110.0" prefHeight="110.0" styleClass="card" HBox.hgrow="ALWAYS">
+               <padding><Insets left="22.0" right="18.0" /></padding>
+               <children>
+                  <VBox alignment="CENTER_LEFT" spacing="8.0">
+                     <children>
+                        <Label styleClass="stat-title" text="My Appointments" />
+                        <Label fx:id="appointmentsLabel" styleClass="stat-value" text="0" minWidth="80.0" prefWidth="80.0" maxWidth="80.0" />
+                     </children>
+                  </VBox>
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Label styleClass="stat-icon" style="-fx-text-fill: #95ccc5;" text="📅" />
+               </children>
+            </HBox>
+            <HBox fx:id="upcomingCard" alignment="CENTER_LEFT" maxWidth="Infinity" minHeight="110.0" prefHeight="110.0" styleClass="card" HBox.hgrow="ALWAYS">
+               <padding><Insets left="22.0" right="18.0" /></padding>
+               <children>
+                  <VBox alignment="CENTER_LEFT" spacing="8.0">
+                     <children>
+                        <Label styleClass="stat-title" text="Upcoming (Pending)" />
+                        <Label fx:id="upcomingLabel" styleClass="stat-value" text="0" minWidth="80.0" prefWidth="80.0" maxWidth="80.0" />
+                     </children>
+                  </VBox>
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Label styleClass="stat-icon" style="-fx-text-fill: #ff867c;" text="⏰" />
+               </children>
+            </HBox>
+            <HBox fx:id="earnedCard" alignment="CENTER_LEFT" maxWidth="Infinity" minHeight="110.0" prefHeight="110.0" styleClass="card" HBox.hgrow="ALWAYS">
+               <padding><Insets left="22.0" right="18.0" /></padding>
+               <children>
+                  <VBox alignment="CENTER_LEFT" spacing="8.0">
+                     <children>
+                        <Label styleClass="stat-title" text="Total Earned" />
+                        <Label fx:id="earnedLabel" styleClass="stat-value-sm" text="Rs 0" minWidth="160.0" prefWidth="160.0" maxWidth="160.0" />
+                     </children>
+                  </VBox>
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Label styleClass="stat-icon" style="-fx-text-fill: #3b82f6;" text="💰" />
+               </children>
+            </HBox>
+            <HBox fx:id="pendingCard" alignment="CENTER_LEFT" maxWidth="Infinity" minHeight="110.0" prefHeight="110.0" styleClass="card" HBox.hgrow="ALWAYS">
+               <padding><Insets left="22.0" right="18.0" /></padding>
+               <children>
+                  <VBox alignment="CENTER_LEFT" spacing="8.0">
+                     <children>
+                        <Label styleClass="stat-title" text="Pending Amount" />
+                        <Label fx:id="pendingLabel" styleClass="stat-value-sm" text="Rs 0" minWidth="160.0" prefWidth="160.0" maxWidth="160.0" />
+                     </children>
+                  </VBox>
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Label styleClass="stat-icon" style="-fx-text-fill: #ffd700;" text="⏳" />
+               </children>
+            </HBox>
+         </children>
+      </HBox>
+      <HBox spacing="20.0" VBox.vgrow="ALWAYS">
+         <children>
+            <VBox fx:id="pieCard" maxWidth="Infinity" spacing="8.0" styleClass="card" HBox.hgrow="ALWAYS">
+               <padding><Insets bottom="15.0" left="25.0" right="25.0" top="20.0" /></padding>
+               <children>
+                  <Label styleClass="card-title" text="My Bills (Paid / Unpaid)" />
+                  <PieChart fx:id="billingPie" styleClass="dash-pie" VBox.vgrow="ALWAYS" />
+               </children>
+            </VBox>
+            <VBox fx:id="barCard" maxWidth="Infinity" spacing="8.0" styleClass="card" HBox.hgrow="ALWAYS">
+               <padding><Insets bottom="15.0" left="25.0" right="25.0" top="20.0" /></padding>
+               <children>
+                  <Label styleClass="card-title" text="My Appointments by Status" />
+                  <BarChart fx:id="appointmentBar" legendVisible="false" styleClass="dash-bar" VBox.vgrow="ALWAYS">
+                     <xAxis>
+                        <CategoryAxis side="BOTTOM" />
+                     </xAxis>
+                     <yAxis>
+                        <NumberAxis fx:id="appointmentBarYAxis" side="LEFT" />
+                     </yAxis>
+                  </BarChart>
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+   </children>
+</VBox>

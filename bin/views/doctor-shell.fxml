@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import java.net.URL?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane fx:id="shellPane" prefHeight="800.0" prefWidth="1400.0" style="-fx-background-color: #f4f8fb;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.DoctorShellController">
+   <stylesheets>
+      <URL value="@../styles/admin.css" />
+      <URL value="@../styles/portal.css" />
+   </stylesheets>
+   <children>
+      <VBox alignment="TOP_CENTER" maxWidth="250.0" minWidth="250.0" prefWidth="250.0" spacing="12.0" styleClass="sidebar" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <padding>
+            <Insets bottom="30.0" left="25.0" right="25.0" top="35.0" />
+         </padding>
+         <children>
+            <Label styleClass="brand" text="MediCare+" />
+            <Label styleClass="brand-sub" text="Doctor Portal" />
+            <Region prefHeight="24.0" />
+            <Button fx:id="dashboardBtn" maxWidth="Infinity" onAction="#showDashboard" prefHeight="40.0" styleClass="nav-btn" text="Dashboard" />
+            <Button fx:id="profileBtn" maxWidth="Infinity" onAction="#showProfile" prefHeight="40.0" styleClass="nav-btn" text="My Profile" />
+            <Button fx:id="appointmentsBtn" maxWidth="Infinity" onAction="#showAppointments" prefHeight="40.0" styleClass="nav-btn" text="My Appointments" />
+            <Button fx:id="earningsBtn" maxWidth="Infinity" onAction="#showEarnings" prefHeight="40.0" styleClass="nav-btn" text="My Earnings" />
+            <Region VBox.vgrow="ALWAYS" />
+            <Button fx:id="logoutBtn" maxWidth="Infinity" onAction="#handleLogout" prefHeight="40.0" styleClass="nav-btn" text="Logout" />
+         </children>
+      </VBox>
+      <StackPane prefHeight="80.0" styleClass="title-bar" AnchorPane.leftAnchor="270.0" AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="10.0">
+         <children>
+            <Label fx:id="pageTitle" styleClass="title-text" text="My Dashboard" />
+         </children>
+      </StackPane>
+      <StackPane fx:id="contentHolder" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="250.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="100.0" />
+   </children>
+</AnchorPane>

@@ -82,7 +82,8 @@
                   <Button fx:id="clearBtn" onAction="#clearFields" styleClass="form-btn" text="Clear" />
                </children>
             </HBox>
-            <Label styleClass="note-label" text="The price comes from the hospital price list. Select an UNPAID bill in the table and press Pay (payment is simulated - no real money is charged)." />
+            <Label styleClass="note-label" text="The price comes from the hospital price list. You cannot edit it." />
+            <Label styleClass="note-label" text="Select an UNPAID bill in the table and press Pay Selected (payment is simulated - no real money is charged)." />
          </children>
       </VBox>
       <VBox fx:id="tableCard" spacing="10.0" styleClass="card" VBox.vgrow="ALWAYS">
@@ -103,7 +104,7 @@
                   <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
                </columnResizePolicy>
                <columns>
-                  <TableColumn fx:id="idCol" maxWidth="70.0" text="ID" />
+                  <TableColumn fx:id="idCol" minWidth="50.0" prefWidth="60.0" maxWidth="70.0" text="ID" />
                   <TableColumn fx:id="doctorCol" text="Doctor" />
                   <TableColumn fx:id="serviceCol" text="Service" />
                   <TableColumn fx:id="amountCol" text="Amount" />

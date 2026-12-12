@@ -51,3 +51,6 @@
     -fx-pref-height: 36;
     -fx-pref-width: 190;
 }
+
+/* ---- read-only value shown under a small heading (Doctor > My Appointments) ---- */
+.info-value { -fx-font-size: 15; -fx-font-weight: bold; -fx-text-fill: #0f172a; }

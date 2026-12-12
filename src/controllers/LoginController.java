@@ -68,7 +68,7 @@ public class LoginController implements Initializable {
             SceneNavigator.showPortal(switch (role) {
                 case ADMIN -> "admin-shell";
                 case PATIENT -> "patient-shell";
-                case DOCTOR -> "portal-placeholder";          // real doctor portal comes in Part E
+                case DOCTOR -> "doctor-shell";
             });
         } catch (AuthException e) {
             showError(e.getMessage());

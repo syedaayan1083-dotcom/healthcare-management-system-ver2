@@ -67,11 +67,12 @@
                <children>
                   <Button fx:id="bookBtn" onAction="#bookAppointment" styleClass="form-btn" text="Book" />
                   <Button fx:id="updateBtn" onAction="#updateAppointment" styleClass="form-btn" text="Update" />
-                  <Button fx:id="cancelBtn" onAction="#cancelAppointment" styleClass="form-btn" text="Cancel Appt." />
+                  <Button fx:id="cancelBtn" minWidth="150.0" prefWidth="150.0" onAction="#cancelAppointment" styleClass="form-btn" text="Cancel Appt." />
                   <Button fx:id="clearBtn" onAction="#clearFields" styleClass="form-btn" text="Clear" />
                </children>
             </HBox>
             <Label styleClass="note-label" text="Only PENDING appointments can be changed or cancelled. Cancelling frees the doctor's time slot." />
+            <Label styleClass="note-label" text="A doctor with a pending Surgery is unavailable for the 3 hours after it starts." />
          </children>
       </VBox>
       <VBox fx:id="tableCard" spacing="10.0" styleClass="card" VBox.vgrow="ALWAYS">
@@ -92,11 +93,11 @@
                   <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
                </columnResizePolicy>
                <columns>
-                  <TableColumn fx:id="idCol" maxWidth="70.0" text="ID" />
+                  <TableColumn fx:id="idCol" minWidth="50.0" prefWidth="60.0" maxWidth="70.0" text="ID" />
                   <TableColumn fx:id="doctorCol" text="Doctor" />
                   <TableColumn fx:id="specCol" text="Specialization" />
                   <TableColumn fx:id="dateCol" text="Date" />
-                  <TableColumn fx:id="timeCol" maxWidth="100.0" text="Time" />
+                  <TableColumn fx:id="timeCol" minWidth="70.0" prefWidth="80.0" maxWidth="100.0" text="Time" />
                   <TableColumn fx:id="typeCol" text="Type" />
                   <TableColumn fx:id="statusCol" text="Status" />
                   <TableColumn fx:id="reasonCol" text="Reason" />
