@@ -8,6 +8,7 @@ import javafx.fxml.Initializable;
 import javafx.scene.chart.BarChart;
 import javafx.scene.chart.PieChart;
 import javafx.scene.chart.XYChart;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.Pane;
 import javafx.util.Duration;
@@ -18,13 +19,17 @@ import utils.Animations;
 import utils.Counters;
 import utils.Dialogs;
 import utils.Fmt;
+import reports.AdminReport;
 import utils.LiveRefresh;
+import utils.ReportExport;
 
 import javafx.scene.chart.NumberAxis;
 
 // Live dashboard: numbers and charts update by themselves every 3 seconds.
 public class AdminDashboardController implements Initializable {
 
+    @FXML
+    private Button reportBtn;
     @FXML
     private Pane patientsCard;
     @FXML
@@ -61,6 +66,7 @@ public class AdminDashboardController implements Initializable {
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
+        Animations.hoverGrow(reportBtn, 1.10);
         Pane[] cards = {patientsCard, doctorsCard, appointmentsCard, billsCard, revenueCard};
         for (int i = 0; i < cards.length; i++) {
             Animations.slideUp(cards[i], 0.1 + i * 0.12);
@@ -93,6 +99,11 @@ public class AdminDashboardController implements Initializable {
             Dialogs.error("Dashboard", e.getMessage());
         }
         LiveRefresh.start(StatsService::dashboard, this::show);
+    }
+
+    @FXML
+    private void downloadReport() {
+        ReportExport.save(reportBtn, "MediCare_Hospital_Report", AdminReport::build);
     }
 
     private void fadeChart(javafx.scene.Node chart, double delay) {

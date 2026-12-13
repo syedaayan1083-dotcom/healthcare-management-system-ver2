@@ -103,6 +103,7 @@
                            <children>
                               <Button fx:id="saveBtn" onAction="#saveProfile" styleClass="form-btn" text="Save Changes" />
                               <Button fx:id="resetBtn" onAction="#resetForm" styleClass="form-btn" text="Reset" />
+                              <Button fx:id="reportBtn" minWidth="210.0" onAction="#downloadReport" prefWidth="210.0" styleClass="form-btn" text="Download Report (PDF)" />
                            </children>
                         </HBox>
                      </children>

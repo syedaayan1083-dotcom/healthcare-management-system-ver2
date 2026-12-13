@@ -22,7 +22,9 @@ import utils.Animations;
 import utils.Avatars;
 import utils.Dialogs;
 import utils.Fmt;
+import reports.PatientReport;
 import utils.ImageUtil;
+import utils.ReportExport;
 import utils.Session;
 import utils.SessionWatch;
 import utils.ShellNav;
@@ -54,6 +56,8 @@ public class PatientProfileController implements Initializable {
     @FXML
     private Button resetBtn;
     @FXML
+    private Button reportBtn;
+    @FXML
     private Button deleteAccountBtn;
     @FXML
     private TextField nameField;
@@ -82,7 +86,7 @@ public class PatientProfileController implements Initializable {
         Animations.slideUp(photoCard, 0.2);
         Animations.slideUp(formCard, 0.35);
         Animations.slideUp(dangerCard, 0.5);
-        for (Button b : new Button[] {uploadBtn, removeBtn, saveBtn, resetBtn, deleteAccountBtn}) {
+        for (Button b : new Button[] {uploadBtn, removeBtn, saveBtn, resetBtn, reportBtn, deleteAccountBtn}) {
             Animations.hoverGrow(b, 1.10);
         }
 
@@ -195,6 +199,12 @@ public class PatientProfileController implements Initializable {
         }
     }
 
+    // ---------- PDF report ----------
+    @FXML
+    private void downloadReport() {
+        ReportExport.save(reportBtn, "MediCare_Patient_Report", () -> PatientReport.build(me));
+    }
+
     // ---------- photo ----------
     @FXML
     private void uploadPhoto() {
@@ -211,6 +221,7 @@ public class PatientProfileController implements Initializable {
             byte[] png = ImageUtil.prepareAvatar(file.toPath());
             PatientService.savePhoto(me, png);
             Avatars.show(avatarHolder, png, 170);
+            Animations.popIn(avatarHolder);
             Dialogs.info("Photo saved", "Your photo was saved.");
         } catch (DataException e) {
             Dialogs.error("Photo", e.getMessage());
@@ -225,6 +236,7 @@ public class PatientProfileController implements Initializable {
         try {
             PatientService.removePhoto(me);
             Avatars.show(avatarHolder, null, 170);
+            Animations.popIn(avatarHolder);
         } catch (DataException e) {
             Dialogs.error("Photo", e.getMessage());
         }

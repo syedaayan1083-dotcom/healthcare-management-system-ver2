@@ -4,7 +4,9 @@ import javafx.animation.Animation;
 import javafx.animation.FadeTransition;
 import javafx.animation.ScaleTransition;
 import javafx.animation.TranslateTransition;
+import javafx.beans.value.ChangeListener;
 import javafx.scene.Node;
+import javafx.stage.Window;
 import javafx.util.Duration;
 
 // The same animations as your original project, in one reusable place.
@@ -36,7 +38,8 @@ public final class Animations {
         slide.play();
     }
 
-    // Grows when the mouse is over it, shrinks back when it leaves
+    // Grows when the mouse is over it, shrinks back when it leaves,
+    // and gives a small "press" squeeze while the mouse button is down.
     public static void hoverGrow(Node node, double scale) {
         ScaleTransition up = new ScaleTransition(Duration.millis(150), node);
         up.setToX(scale);
@@ -44,8 +47,20 @@ public final class Animations {
         ScaleTransition down = new ScaleTransition(Duration.millis(150), node);
         down.setToX(1.0);
         down.setToY(1.0);
-        node.setOnMouseEntered(e -> { down.stop(); up.playFromStart(); });
-        node.setOnMouseExited(e -> { up.stop(); down.playFromStart(); });
+        ScaleTransition press = new ScaleTransition(Duration.millis(80), node);
+        press.setToX(scale * 0.93);
+        press.setToY(scale * 0.93);
+        node.setOnMouseEntered(e -> { down.stop(); press.stop(); up.playFromStart(); });
+        node.setOnMouseExited(e -> { up.stop(); press.stop(); down.playFromStart(); });
+        node.setOnMousePressed(e -> { up.stop(); down.stop(); press.playFromStart(); });
+        node.setOnMouseReleased(e -> {
+            press.stop();
+            if (node.isHover()) {
+                up.playFromStart();
+            } else {
+                down.playFromStart();
+            }
+        });
     }
 
     // Small left-right shake (used on wrong password)
@@ -59,7 +74,9 @@ public final class Animations {
         t.play();
     }
 
-    // Slow heartbeat (used on the cross symbol)
+    // Slow heartbeat (used on the cross symbol).
+    // It never ends by itself, so it is PAUSED as soon as its window is gone (after login or logout)
+    // and continues if the node is shown again. Otherwise it would keep running invisibly forever.
     public static void pulse(Node node) {
         ScaleTransition t = new ScaleTransition(Duration.millis(900), node);
         t.setToX(1.15);
@@ -67,5 +84,44 @@ public final class Animations {
         t.setAutoReverse(true);
         t.setCycleCount(Animation.INDEFINITE);
         t.play();
+
+        ChangeListener<Window> windowWatcher = (obs, oldWindow, newWindow) -> {
+            if (newWindow == null) {
+                t.pause();
+            } else {
+                t.play();
+            }
+        };
+        node.sceneProperty().addListener((obs, oldScene, newScene) -> {
+            if (oldScene != null) {
+                oldScene.windowProperty().removeListener(windowWatcher);
+            }
+            if (newScene == null) {
+                t.pause();
+            } else {
+                newScene.windowProperty().addListener(windowWatcher);
+                if (newScene.getWindow() != null) {
+                    t.play();
+                }
+            }
+        });
+        if (node.getScene() != null) {
+            node.getScene().windowProperty().addListener(windowWatcher);
+        }
+    }
+
+    // A little "bounce in" (used when a new photo appears)
+    public static void popIn(Node node) {
+        node.setScaleX(0.8);
+        node.setScaleY(0.8);
+        node.setOpacity(0.3);
+        FadeTransition fade = new FadeTransition(Duration.millis(300), node);
+        fade.setToValue(1);
+        ScaleTransition grow = new ScaleTransition(Duration.millis(350), node);
+        grow.setToX(1.0);
+        grow.setToY(1.0);
+        grow.setInterpolator(javafx.animation.Interpolator.EASE_OUT);
+        fade.play();
+        grow.play();
     }
 }
