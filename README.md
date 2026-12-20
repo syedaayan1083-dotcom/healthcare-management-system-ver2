@@ -62,8 +62,8 @@ The system brings together patient and doctor records, appointment scheduling, s
 <td width="50%" valign="top">
 
 ### 🗓️ Appointments
-- Patients can book, update, and cancel appointments.
-- Doctors can review appointments and update their status.
+- Patients can book appointments and update or cancel their own **Pending** appointments; completed or cancelled appointments are locked.
+- Doctors can review their assigned appointments, cancel Pending appointments, or mark them Completed once the scheduled appointment time has started. Doctors cannot change appointment dates or times.
 - Admin can manage all appointment records.
 - Appointment types include Consultation, Surgery, Follow-up, and Checkup.
 - Past dates and unavailable doctor time slots are rejected.
@@ -88,7 +88,8 @@ The system brings together patient and doctor records, appointment scheduling, s
 ### 👤 Profiles & Photos
 - Patients and Doctors can manage their profile information.
 - Profile photos can be uploaded, viewed, changed, or removed.
-- Patient and Doctor profile data is stored in the shared database.
+- Patient profiles include contact and medical details such as email, address, blood group, and medical notes; Doctor profiles include professional and contact details.
+- Profile information and photos are stored in the shared database.
 - Account deletion is available from the respective portal.
 
 </td>
@@ -131,7 +132,7 @@ Patients can manage their own healthcare activity without accessing other patien
 |---|---|
 | **My Dashboard** | View appointment count, bill count, total billed amount, and unpaid amount. |
 | **My Profile** | View and update personal details, manage profile photo, generate a PDF report, or delete the account. |
-| **My Appointments** | Select a doctor and appointment type, book a time, review appointments, update a booking, or cancel it. |
+| **My Appointments** | Select a doctor and appointment type, book a time, add a reason, review appointments, and update or cancel Pending bookings. |
 | **My Bills** | Create a bill from the available service list, view the automatically populated amount, use the simulated Pay action, and review bill history. |
 
 ### 3. 🩺 Doctor Portal
@@ -142,7 +143,7 @@ Doctors can manage their professional profile, appointments, and bill-linked ear
 |---|---|
 | **My Dashboard** | View appointment activity and earnings summaries. |
 | **My Profile** | Update professional and contact information, manage profile photo, generate a PDF report, or delete the account. |
-| **My Appointments** | View assigned appointments and update appointment status. |
+| **My Appointments** | View assigned appointments and patient details; cancel Pending appointments or mark them Completed after their scheduled start time. |
 | **My Earnings** | Review bills associated with the doctor, see the service title and payment status, create eligible bills, and remove unpaid bills where permitted. |
 
 ---
@@ -323,7 +324,7 @@ Account deletion is deliberately designed to preserve financial history:
 | Paid bills | Retained; the deleted person's name is replaced by a snapshot label such as `Deleted Patient` or `Deleted Doctor`. |
 | Unpaid bills | Retained, with the deleted person's foreign-key association cleared. If Admin later marks the bill as paid, the corresponding deleted-person label is populated. |
 
-The deletion operation runs in a database transaction: it either completes fully or rolls back. This keeps historical paid revenue and doctor earnings intact.
+The deletion operation runs in a database transaction: it either completes fully or rolls back. This keeps historical paid revenue and doctor earnings intact. Since the account's foreign-key association is cleared, retained bills no longer appear in the deleted user's portal.
 
 ## 🎨 UI & Visual Design
 
@@ -354,8 +355,9 @@ The application includes validation and safeguards in the UI and service/databas
 - Patient and Doctor usernames are validated and uniqueness is enforced by PostgreSQL.
 - Database operations use prepared statements and try-with-resources for resource cleanup.
 - User-specific portal queries are scoped to the logged-in user's ID.
-- Appointment validation rejects past dates and conflicting doctor availability.
-- Surgery bookings apply a three-hour blocking window to the doctor's schedule.
+- Patient and Doctor usernames are validated to 3–30 lowercase letters, digits, dots, or underscores; uniqueness is enforced separately within each role.
+- Appointment validation rejects past dates, invalid booking details, and unavailable doctor time slots. Patients can choose times in five-minute increments.
+- Pending surgery bookings reserve a three-hour blocking window; conflicting Pending appointments are rejected. Completed or cancelled appointments do not keep the block active.
 - Profile-photo uploads reject unsupported, corrupt, or oversized images (over 2 MB).
 - If an account is deleted while its portal is open, the session watcher returns the user to the start page instead of leaving a broken session.
 - Account deletion and related billing updates are handled transactionally.
