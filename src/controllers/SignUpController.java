@@ -122,10 +122,12 @@ public class SignUpController implements Initializable {
                     + " text is too long (maximum 100 characters).");
             return;
         }
-        if (!username.matches("[A-Za-z0-9._]{3,30}")) {
-            showError("Username must be 3 to 30 characters: letters, numbers, dot or underscore.");
-            return;
-        }
+        if (!username.matches("[a-z0-9._]{3,30}")) {
+    showError("Username can only contain lowercase letters (a-z), "
+            + "numbers, dots and underscores. "
+            + "Length must be between 3 and 30 characters.");
+    return;
+}
         if (password.length() < 6) {
             showError("Password must be at least 6 characters.");
             return;

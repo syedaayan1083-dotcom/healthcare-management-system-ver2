@@ -32,8 +32,7 @@
             <PasswordInput fx:id="confirmField"  maxWidth="Infinity"  onAction="#handleSignUp"  promptText="Confirm password              🔒"   GridPane.columnIndex="1"  GridPane.rowIndex="4" />
          </children>
       </GridPane>
-      <Label maxWidth="470.0" styleClass="hint-label" text="Username: 3 to 30 letters, numbers, dot or underscore.   Password: at least 6 characters." />
-      <Label fx:id="errorLabel" managed="false" maxWidth="470.0" styleClass="error-label" visible="false" />
+      <Label maxWidth="470.0" styleClass="hint-label" text="Username: 3-30 characters, lowercase letters only, numbers, dot or underscore. Password: at least 6 characters." />      <Label fx:id="errorLabel" managed="false" maxWidth="470.0" styleClass="error-label" visible="false" />
       <Button fx:id="createBtn" onAction="#handleSignUp" prefHeight="45.0" prefWidth="300.0" styleClass="primary-btn" text="Create Account" />
       <Button fx:id="backBtn" onAction="#goBack" styleClass="link-btn" text="← Back" />
    </children>

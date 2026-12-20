@@ -1,5 +1,6 @@
 package controllers;
-
+import javafx.geometry.Rectangle2D;
+import utils.AvatarCropDialog;
 import java.io.File;
 import java.net.URL;
 import java.util.Optional;
@@ -184,27 +185,76 @@ public class DoctorProfileController implements Initializable {
     }
 
     // ---------- photo ----------
-    @FXML
-    private void uploadPhoto() {
-        FileChooser chooser = new FileChooser();
-        chooser.setTitle("Choose your photo");
-        chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter(
-                "Pictures (JPG, PNG, GIF, BMP)", "*.jpg", "*.jpeg", "*.png", "*.gif", "*.bmp"));
-        chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("All files", "*.*"));
-        File file = chooser.showOpenDialog(avatarHolder.getScene().getWindow());
-        if (file == null) {
-            return;                                  // the user pressed Cancel
-        }
-        try {
-            byte[] png = ImageUtil.prepareAvatar(file.toPath());
-            DoctorService.savePhoto(me, png);
-            Avatars.show(avatarHolder, png, 170);
-            Animations.popIn(avatarHolder);
-            Dialogs.info("Photo saved", "Your photo was saved.");
-        } catch (DataException e) {
-            Dialogs.error("Photo", e.getMessage());
-        }
+    
+@FXML
+private void uploadPhoto() {
+    FileChooser chooser = new FileChooser();
+
+    chooser.setTitle("Choose your profile picture");
+
+    chooser.getExtensionFilters().add(
+            new FileChooser.ExtensionFilter(
+                    "Pictures (JPG, PNG, GIF, BMP)",
+                    "*.jpg", "*.jpeg", "*.png", "*.gif", "*.bmp"
+            )
+    );
+
+    chooser.getExtensionFilters().add(
+            new FileChooser.ExtensionFilter("All files", "*.*")
+    );
+
+    File file = chooser.showOpenDialog(
+            avatarHolder.getScene().getWindow()
+    );
+
+    if (file == null) {
+        return;
     }
+
+    try {
+        // Validate the selected image.
+        ImageUtil.prepareAvatar(file.toPath());
+
+        // Open the interactive cropping dialog.
+        Optional<Rectangle2D> crop =
+                AvatarCropDialog.showAndWait(
+                        avatarHolder.getScene().getWindow(),
+                        file.toPath()
+                );
+
+        // Stop if the user cancels cropping.
+        if (crop.isEmpty()) {
+            return;
+        }
+
+        Rectangle2D area = crop.get();
+
+        // Generate the final cropped 400 x 400 PNG.
+        byte[] png = ImageUtil.prepareAvatar(
+                file.toPath(),
+                area.getMinX(),
+                area.getMinY(),
+                area.getWidth(),
+                area.getHeight()
+        );
+
+        // Save the cropped picture to PostgreSQL.
+        DoctorService.savePhoto(me, png);
+
+        // Refresh the displayed profile picture.
+        Avatars.show(avatarHolder, png, 170);
+        Animations.popIn(avatarHolder);
+
+        Dialogs.info(
+                "Photo saved",
+                "Your cropped profile picture was saved successfully."
+        );
+
+    } catch (DataException e) {
+        Dialogs.error("Photo", e.getMessage());
+    }
+}
+
 
     @FXML
     private void removePhoto() {

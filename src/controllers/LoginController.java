@@ -60,6 +60,13 @@ public class LoginController implements Initializable {
             showError("Please enter your username and password.");
             return;
         }
+        if ((role == Role.PATIENT || role == Role.DOCTOR)
+        && !username.equals(username.toLowerCase(java.util.Locale.ROOT))) {
+
+    showError("Username can only contain lowercase letters. "
+            + "Please enter your username in lowercase.");
+    return;
+}
 
         try {
             AuthService.LoginResult result = AuthService.login(role, username, password);
