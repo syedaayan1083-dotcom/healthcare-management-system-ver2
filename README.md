@@ -1,7 +1,7 @@
 <div align="center">
 
-# 🏥 MediCare+ Portal
-### Healthcare Management System
+# 🏥 MediCare+ | Healthcare Management System
+### MediCare+ Portal — Role-Based Desktop Application
 
 **A role-based desktop application connecting hospital administration, patients, and doctors through one shared PostgreSQL database.**
 
@@ -193,7 +193,7 @@ A record is linked using database IDs rather than names. This allows different p
 The codebase is organized into separate layers so that the user interface, data models, database access, and shared utilities have distinct responsibilities.
 
 ```text
-HMS-Portal/
+healthcare-management-system-ver2/
 │
 ├── .vscode/                  # VS Code Java launch and project settings
 ├── lib/                      # PostgreSQL JDBC and OpenPDF libraries
@@ -233,7 +233,7 @@ HMS-Portal/
 
 ## 🗄️ Database Design
 
-MediCare+ uses one shared PostgreSQL database for all three portals. The application code expects the following six tables and one database view:
+MediCare+ uses one shared PostgreSQL database for all three portals. The application code expects these six tables. The Admin's Doctor Earnings screen calculates paid and pending totals with a SQL aggregation query in `StatsService`; it does **not** depend on a separate `doctor_earnings` database view:
 
 | Database object | Responsibility |
 |---|---|
@@ -243,7 +243,6 @@ MediCare+ uses one shared PostgreSQL database for all three portals. The applica
 | `services` | Available billable services and their configured prices. |
 | `appointments` | Patient-doctor appointment details, date, time, type, and status. |
 | `billing` | Bills, service and amount snapshots, payment status, and payment dates. |
-| `doctor_earnings` *(view)* | Per-doctor paid-bill count and earnings summary used by the Admin earnings area. |
 
 ### 🔗 Relationship overview
 
@@ -322,7 +321,7 @@ Account deletion is deliberately designed to preserve financial history:
 | Appointments | Deleted with the account. |
 | Profile and photo | Deleted with the account. |
 | Paid bills | Retained; the deleted person's name is replaced by a snapshot label such as `Deleted Patient` or `Deleted Doctor`. |
-| Unpaid bills | Retained with the original name snapshot; Admin can mark them as paid. |
+| Unpaid bills | Retained, with the deleted person's foreign-key association cleared. If Admin later marks the bill as paid, the corresponding deleted-person label is populated. |
 
 The deletion operation runs in a database transaction: it either completes fully or rolls back. This keeps historical paid revenue and doctor earnings intact.
 
@@ -455,8 +454,8 @@ The project already includes these libraries in `lib/`:
 ### 1️⃣ Clone the repository
 
 ```bash
-git clone https://github.com/syedaayan1083-dotcom/HMS.git
-cd HMS
+git clone https://github.com/syedaayan1083-dotcom/healthcare-management-system-ver2.git
+cd healthcare-management-system-ver2
 ```
 
 Open the project folder containing `src/`, `lib/`, and `.vscode/` in VS Code.
@@ -465,7 +464,7 @@ Open the project folder containing `src/`, `lib/`, and `.vscode/` in VS Code.
 
 Create a PostgreSQL database and initialize it with the MediCare+ schema, constraints, indexes, `doctor_earnings` view, and service price-list data required by the application.
 
-> **Database setup note:** the uploaded project archive does not contain a `.sql` schema/initialization script. Use the database script prepared for this project before launching the application; the Java source expects the database objects listed in the [Database Design](#️-database-design) section to exist.
+> **Database setup note:** this repository does not currently include a `.sql` schema/initialization script. Before launching the application, initialize PostgreSQL with the required tables, constraints, indexes, and service-price records described in the [Database Design](#️-database-design) section. The `doctor_earnings` totals are calculated by application SQL; no separate database view is required.
 
 ### 3️⃣ Configure database credentials
 
@@ -483,7 +482,7 @@ Replace the example values with your local PostgreSQL details.
 
 ### 4️⃣ Check the JavaFX SDK path
 
-The included VS Code configuration currently references this Windows JavaFX SDK path:
+The checked-in VS Code launch configuration currently references this Windows JavaFX SDK path (a machine-specific path that you must change if JavaFX is installed elsewhere):
 
 ```text
 D:\VsCode\Java\JavaFX_SDK\javafx-sdk-26.0.1\lib
@@ -567,7 +566,7 @@ These are possible future enhancements, not claims about currently implemented f
 
 <div align="center">
 
-### 💙 MediCare+ Portal
+### 💙 MediCare+ | Healthcare Management System
 **Bringing healthcare workflows together — one connected system.**
 
 <sub>Built with Java • JavaFX • PostgreSQL</sub>
